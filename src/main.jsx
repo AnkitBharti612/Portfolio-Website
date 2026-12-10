@@ -1,6 +1,6 @@
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
-import { BrowserRouter } from 'react-router';
+import { HashRouter } from 'react-router';
 import App from './App.jsx';
 import './index.css';
 
@@ -9,14 +9,14 @@ import './index.css';
  * -----------------------
  * Mounts the React tree into `<div id="root">` inside `index.html`.
  *
- * `<BrowserRouter>` wraps `<App />` at the top level so that every component
+ * `<HashRouter>` wraps `<App />` at the top level so that every component
  * (including `App`, `Navbar`, `ScrollToTop`, and route pages) can use React
  * Router hooks (`useLocation`, `useNavigate`, `useParams`) and `<Link>` tags.
  */
 createRoot(document.getElementById('root')).render(
   <StrictMode>
-    <BrowserRouter>
+    <HashRouter>
       <App />
-    </BrowserRouter>
+    </HashRouter>
   </StrictMode>
 );
