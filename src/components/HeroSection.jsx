@@ -59,7 +59,7 @@ export function HeroSection({ onNavigate, theme, onToggleTheme }) {
 
               {/* Serves the static PDF stored in `public/Ankit_Bharti_Resume.pdf` */}
               <a
-                href="/Ankit_Bharti_Resume.pdf?v=2"
+                href="./Ankit_Bharti_Resume.pdf?v=2"
                 download="Ankit_Bharti_Resume.pdf"
                 className="inline-flex min-h-[44px] items-center gap-2 rounded-lg border border-zinc-300 bg-white px-5 py-2.5 text-sm font-medium text-zinc-900 transition-colors duration-150 hover:border-zinc-400 hover:bg-zinc-50 dark:border-zinc-800 dark:bg-[#111413] dark:text-zinc-100 dark:hover:border-emerald-500/50 dark:hover:bg-[#171B19] whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-600 dark:focus-visible:outline-emerald-400"
               >
