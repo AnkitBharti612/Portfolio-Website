@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en" class="dark scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!-- Personal site title & SEO metadata (main portfolio personal data lives in src/data/portfolioData.js) -->
+    <title>Ankit Bharti — Software Engineer</title>
+    <meta
+      name="description"
+      content="Personal portfolio of Ankit Bharti, Full-Stack & Frontend Engineer specializing in resilient web systems."
+    />
+    <meta property="og:title" content="Ankit Bharti — Software Engineer" />
+    <meta
+      property="og:description"
+      content="Personal portfolio of Ankit Bharti, Full-Stack & Frontend Engineer specializing in resilient web systems."
+    />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script>
+      (function () {
+        try {
+          var saved = localStorage.getItem('portfolio-theme');
+          if (saved === 'light') {
+            document.documentElement.classList.remove('dark');
+          } else {
+            document.documentElement.classList.add('dark');
+          }
+        } catch (e) {
+          document.documentElement.classList.add('dark');
+        }
+      })();
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body class="bg-[#FAFAFA] text-zinc-900 antialiased selection:bg-emerald-600 selection:text-white dark:bg-[#090B0A] dark:text-zinc-100 dark:selection:bg-emerald-500 dark:selection:text-zinc-950">
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>
+
