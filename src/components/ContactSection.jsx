@@ -1,14 +1,7 @@
 import { useState } from 'react';
-import { ArrowUpRight, Check, Copy, Mail, Send } from 'lucide-react';
+import { ArrowUpRight, Check, Copy, Loader2, Mail, Send } from 'lucide-react';
 import { PROFILE } from '../data/portfolioData';
 
-/**
- * ContactSection
- * --------------
- * Provides direct contact channels (clipboard email copy + external profiles)
- * alongside a client-validated inquiry form that composes a `mailto:` draft.
- * Rendered on `/` and as a standalone page at `/contact`.
- */
 export function ContactSection() {
   const [form, setForm] = useState({
     name: '',
@@ -17,10 +10,10 @@ export function ContactSection() {
     message: '',
   });
   const [error, setError] = useState(null);
+  const [sending, setSending] = useState(false);
   const [submitted, setSubmitted] = useState(false);
   const [copiedEmail, setCopiedEmail] = useState(false);
 
-  // Copy email address to clipboard with a 2.5s confirmation badge
   const handleCopyEmail = async () => {
     try {
       await navigator.clipboard.writeText(PROFILE.email);
@@ -31,8 +24,7 @@ export function ContactSection() {
     }
   };
 
-  // Validate required fields manually (using `noValidate` on <form> for custom accessible errors)
-  const handleSubmit = (event) => {
+  const handleSubmit = async (event) => {
     event.preventDefault();
     setError(null);
 
@@ -49,7 +41,35 @@ export function ContactSection() {
       return;
     }
 
-    setSubmitted(true);
+    setSending(true);
+    try {
+      const response = await fetch('https://api.web3forms.com/submit', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Accept: 'application/json',
+        },
+        body: JSON.stringify({
+          access_key: '837606d5-e6a8-4b18-8098-ccbeb4fba403',
+          subject: `[Portfolio: ${form.topic}] from ${form.name}`,
+          from_name: form.name,
+          email: form.email,
+          topic: form.topic,
+          message: form.message,
+        }),
+      });
+
+      const result = await response.json();
+      if (result.success) {
+        setSubmitted(true);
+      } else {
+        setError(result.message || 'Could not send message. Please try emailing directly.');
+      }
+    } catch {
+      setError('Network error. Please check your connection or email directly.');
+    } finally {
+      setSending(false);
+    }
   };
 
   const handleReset = () => {
@@ -164,29 +184,20 @@ export function ContactSection() {
                     <Check className="h-5 w-5" aria-hidden="true" />
                   </div>
                   <h3 className="mt-4 font-display text-xl font-semibold text-zinc-900 dark:text-zinc-100">
-                    Message Ready for {PROFILE.name}
+                    Message Sent to {PROFILE.name}
                   </h3>
                   <p className="mt-2 text-sm leading-relaxed text-zinc-600 dark:text-zinc-400">
-                    Thanks, {form.name}. Your note regarding{' '}
+                    Thanks, {form.name}. Your message regarding{' '}
                     <span className="font-medium text-zinc-900 dark:text-zinc-100">
                       {form.topic}
                     </span>{' '}
-                    has been recorded locally, and you can also open it directly in your mail client below.
+                    has been delivered directly to {PROFILE.email}. I will get back to you soon!
                   </p>
                   <div className="mt-6 flex flex-wrap items-center gap-3">
-                    <a
-                      href={`mailto:${PROFILE.email}?subject=${encodeURIComponent(
-                        `[${form.topic}] from ${form.name}`
-                      )}&body=${encodeURIComponent(form.message)}`}
-                      className="inline-flex min-h-[44px] items-center gap-2 rounded-lg bg-emerald-700 px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-emerald-800 dark:bg-emerald-500 dark:text-zinc-950 dark:hover:bg-emerald-400 whitespace-nowrap shrink-0"
-                    >
-                      <Mail className="h-4 w-4" aria-hidden="true" />
-                      <span>Open in Email App</span>
-                    </a>
                     <button
                       type="button"
                       onClick={handleReset}
-                      className="inline-flex min-h-[44px] items-center rounded-lg border border-zinc-300 bg-white px-4 py-2.5 text-sm font-medium text-zinc-700 transition-colors hover:bg-zinc-50 dark:border-zinc-700 dark:bg-[#171B19] dark:text-zinc-200 dark:hover:border-emerald-500/50 whitespace-nowrap shrink-0"
+                      className="inline-flex min-h-[44px] items-center rounded-lg bg-emerald-700 px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-emerald-800 dark:bg-emerald-500 dark:text-zinc-950 dark:hover:bg-emerald-400 whitespace-nowrap shrink-0"
                     >
                       Send Another Message
                     </button>
@@ -239,7 +250,6 @@ export function ContactSection() {
                     >
                       Topic
                     </label>
-                    {/* Customize the contact inquiry dropdown options below */}
                     <select
                       id="contact-topic"
                       value={form.topic}
@@ -282,10 +292,20 @@ export function ContactSection() {
                   <div className="pt-1">
                     <button
                       type="submit"
-                      className="inline-flex min-h-[44px] items-center gap-2 rounded-lg bg-emerald-700 px-5 py-2.5 text-sm font-semibold text-white transition-colors duration-150 hover:bg-emerald-800 dark:bg-emerald-500 dark:text-zinc-950 dark:hover:bg-emerald-400 whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-600 dark:focus-visible:outline-emerald-400"
+                      disabled={sending}
+                      className="inline-flex min-h-[44px] items-center gap-2 rounded-lg bg-emerald-700 px-5 py-2.5 text-sm font-semibold text-white transition-colors duration-150 hover:bg-emerald-800 disabled:opacity-60 dark:bg-emerald-500 dark:text-zinc-950 dark:hover:bg-emerald-400 whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-600 dark:focus-visible:outline-emerald-400"
                     >
-                      <Send className="h-4 w-4" aria-hidden="true" />
-                      <span>Send Message</span>
+                      {sending ? (
+                        <>
+                          <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
+                          <span>Sending...</span>
+                        </>
+                      ) : (
+                        <>
+                          <Send className="h-4 w-4" aria-hidden="true" />
+                          <span>Send Message</span>
+                        </>
+                      )}
                     </button>
                   </div>
                 </form>
