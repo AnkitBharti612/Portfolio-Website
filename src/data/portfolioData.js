@@ -21,7 +21,7 @@ export const PROFILE = {
   linkedinUrl: 'https://www.linkedin.com/in/ankit-bharti-589bb2354/',
   portfolioUrl: 'https://ankitbharti.dev',
   leetcodeUrl: 'https://leetcode.com',
-  heroImage: '/src/assets/images/hero_studio_portrait_1796892007680.jpg',
+  heroImage: './images/hero_studio_portrait_1796892007680.jpg',
   heroImageAlt: 'Ankit Bharti writing code and building software',
   headline: 'Building efficient software with clean code, DSA, and web technologies.',
   subheadline:
@@ -92,7 +92,7 @@ export const PROJECTS = [
     fullDescription:
       'AlgoViz translates core Data Structures and Algorithms into real-time visual state transitions. Users can compare time complexities, inspect node traversal orders, and step through sorting and shortest-path algorithms.',
     techStack: ['React', 'JavaScript', 'C++', 'Algorithms', 'Tailwind CSS'],
-    image: '/src/assets/images/project_telemetry_canvas_1796892006296.jpg',
+    image: './images/project_telemetry_canvas_1796892006296.jpg',
     imageAlt:
       'Interactive algorithm visualizer displaying graph traversal and sorting bars',
     githubUrl: 'https://github.com/AnkitBharti612/algoviz-dsa',
@@ -114,7 +114,7 @@ export const PROJECTS = [
     fullDescription:
       'TaskFlow combines a component-driven React frontend with a structured Node.js/Express backend and relational MySQL database built around clean REST conventions, input validation, and indexed SQL queries.',
     techStack: ['React', 'Node.js', 'Express', 'MySQL', 'REST API'],
-    image: '/src/assets/images/project_editorial_reader_1796892007326.jpg',
+    image: './images/project_editorial_reader_1796892007326.jpg',
     imageAlt:
       'TaskFlow full-stack web application dashboard with structured task lists',
     githubUrl: 'https://github.com/AnkitBharti612/taskflow-fullstack',
@@ -136,7 +136,7 @@ export const PROJECTS = [
     fullDescription:
       'MelodyWave is a client-side web audio application built with modular React components. It manages real-time playback state, track switching, seek-bar synchronization, and dynamic playlist rendering via the HTML5 Audio API.',
     techStack: ['React', 'JavaScript', 'HTML5 Audio API', 'CSS3'],
-    image: '/src/assets/images/project_audio_synthesizer_1796892007490.jpg',
+    image: './images/project_audio_synthesizer_1796892007490.jpg',
     imageAlt:
       'MelodyWave React music player interface displaying active track controls and sidebar playlist',
     githubUrl: 'https://github.com/AnkitBharti612/melodywave-player',
@@ -158,7 +158,7 @@ export const PROJECTS = [
     fullDescription:
       'Built with Python and MySQL, this engine handles batch CSV-to-SQL ingestion, schema validation, and multi-table JOIN aggregations for fast backend reporting.',
     techStack: ['Python', 'MySQL', 'SQL'],
-    image: '/src/assets/images/project_spatial_mapping_1796892009913.jpg',
+    image: './images/project_spatial_mapping_1796892009913.jpg',
     imageAlt:
       'Database schema and relational query analytics view for PySQL Inventory Engine',
     githubUrl: 'https://github.com/AnkitBharti612/pysql-inventory-engine',
@@ -180,7 +180,7 @@ export const PROJECTS = [
     fullDescription:
       'A structured repository of complexity-analyzed implementations covering Dynamic Programming, Trees, Graphs, Backtracking, and core C/C++ data structures built from scratch.',
     techStack: ['C++', 'C', 'Java', 'DSA', 'STL'],
-    image: '/src/assets/images/project_design_system_1796892007009.jpg',
+    image: './images/project_design_system_1796892007009.jpg',
     imageAlt:
       'Structured code documentation for C++, C, and Java data structures and algorithms',
     githubUrl: 'https://github.com/AnkitBharti612/dsa-implementations',
