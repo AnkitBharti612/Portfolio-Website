@@ -2,6 +2,13 @@ import { useState } from 'react';
 import { ArrowUpRight, Check, Copy, Loader2, Mail, Send } from 'lucide-react';
 import { PROFILE } from '../data/portfolioData';
 
+/**
+ * ContactSection
+ * --------------
+ * Provides direct contact channels (clipboard email copy + external profiles)
+ * alongside a client-validated inquiry form that sends messages directly via Web3Forms.
+ * Rendered on `/` and as a standalone page at `/contact`.
+ */
 export function ContactSection() {
   const [form, setForm] = useState({
     name: '',
@@ -14,6 +21,7 @@ export function ContactSection() {
   const [submitted, setSubmitted] = useState(false);
   const [copiedEmail, setCopiedEmail] = useState(false);
 
+  // Copy email address to clipboard with a 2.5s confirmation badge
   const handleCopyEmail = async () => {
     try {
       await navigator.clipboard.writeText(PROFILE.email);
@@ -24,6 +32,7 @@ export function ContactSection() {
     }
   };
 
+  // Validate required fields manually (using `noValidate` on <form> for custom accessible errors)
   const handleSubmit = async (event) => {
     event.preventDefault();
     setError(null);
@@ -92,25 +101,25 @@ export function ContactSection() {
         <div className="grid grid-cols-1 gap-12 lg:grid-cols-12">
           {/* Left column: direct channels */}
           <div className="lg:col-span-5">
-            <h2 className="font-display text-3xl font-bold tracking-tight text-zinc-900 dark:text-zinc-100 sm:text-4xl [text-wrap:balance]">
+            <h2 className="font-display text-3xl font-bold tracking-tight text-zinc-900 transition-colors duration-150 hover:text-emerald-700 dark:text-zinc-100 dark:hover:text-emerald-400 sm:text-4xl [text-wrap:balance]">
               Get in Touch
             </h2>
-            <p className="mt-4 text-base leading-relaxed text-zinc-600 dark:text-zinc-400">
+            <p className="mt-4 text-base leading-relaxed text-zinc-600 transition-colors duration-150 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-zinc-200">
               Interested in collaborating on a web platform, design system, or engineering role? Send a message or reach out directly.
             </p>
 
             <div className="mt-8 space-y-4 border-t border-zinc-200 pt-6 dark:border-zinc-800">
-              <div>
+              <div className="rounded-xl border border-zinc-200/80 bg-white p-4 transition-all duration-150 hover:border-zinc-300 hover:shadow-xs dark:border-zinc-800 dark:bg-[#111413] dark:hover:border-emerald-500/40">
                 <div className="text-xs font-medium text-zinc-500 dark:text-zinc-400">
                   Direct Email
                 </div>
-                <div className="mt-1.5 flex flex-wrap items-center gap-3">
+                <div className="mt-1.5 flex flex-wrap items-center justify-between gap-3">
                   <a
                     href={`mailto:${PROFILE.email}`}
-                    className="inline-flex items-center gap-2 text-base font-semibold text-zinc-900 transition-colors hover:text-emerald-700 dark:text-zinc-100 dark:hover:text-emerald-400 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-600 dark:focus-visible:outline-emerald-400"
+                    className="group inline-flex items-center gap-2 text-base font-semibold text-zinc-900 transition-colors duration-150 hover:text-emerald-700 dark:text-zinc-100 dark:hover:text-emerald-400 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-600 dark:focus-visible:outline-emerald-400"
                   >
                     <Mail
-                      className="h-4 w-4 text-emerald-700 dark:text-emerald-400"
+                      className="h-4 w-4 text-emerald-700 transition-transform duration-150 group-hover:scale-110 dark:text-emerald-400"
                       aria-hidden="true"
                     />
                     <span>{PROFILE.email}</span>
@@ -118,7 +127,7 @@ export function ContactSection() {
                   <button
                     type="button"
                     onClick={handleCopyEmail}
-                    className="inline-flex min-h-[36px] items-center gap-1.5 rounded-lg border border-zinc-200 bg-white px-3 py-1 text-xs font-medium text-zinc-700 transition-colors hover:bg-zinc-50 dark:border-zinc-800 dark:bg-[#111413] dark:text-zinc-300 dark:hover:border-emerald-500/50 dark:hover:bg-[#171B19] whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-600 dark:focus-visible:outline-emerald-400"
+                    className="inline-flex min-h-[36px] items-center gap-1.5 rounded-lg border border-zinc-200 bg-zinc-50 px-3 py-1 text-xs font-medium text-zinc-700 transition-all duration-150 hover:border-emerald-600/40 hover:bg-white hover:text-emerald-700 dark:border-zinc-800 dark:bg-[#171B19] dark:text-zinc-300 dark:hover:border-emerald-500/50 dark:hover:text-emerald-400 whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-600 dark:focus-visible:outline-emerald-400"
                   >
                     {copiedEmail ? (
                       <>
@@ -141,7 +150,7 @@ export function ContactSection() {
                 </div>
               </div>
 
-              <div className="pt-2">
+              <div className="rounded-xl border border-zinc-200/80 bg-white p-4 transition-all duration-150 hover:border-zinc-300 hover:shadow-xs dark:border-zinc-800 dark:bg-[#111413] dark:hover:border-emerald-500/40">
                 <div className="text-xs font-medium text-zinc-500 dark:text-zinc-400">
                   Profiles
                 </div>
@@ -150,11 +159,11 @@ export function ContactSection() {
                     href={PROFILE.githubUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex min-h-[40px] items-center gap-1 text-sm font-medium text-zinc-700 transition-colors hover:text-emerald-700 dark:text-zinc-300 dark:hover:text-emerald-400 whitespace-nowrap shrink-0"
+                    className="group inline-flex min-h-[36px] items-center gap-1 text-sm font-medium text-zinc-700 transition-colors duration-150 hover:text-emerald-700 dark:text-zinc-300 dark:hover:text-emerald-400 whitespace-nowrap shrink-0"
                   >
                     <span>GitHub</span>
                     <ArrowUpRight
-                      className="h-4 w-4 text-zinc-400 dark:text-zinc-500"
+                      className="h-4 w-4 text-zinc-400 transition-transform duration-150 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-emerald-700 dark:text-zinc-500 dark:group-hover:text-emerald-400"
                       aria-hidden="true"
                     />
                   </a>
@@ -162,11 +171,11 @@ export function ContactSection() {
                     href={PROFILE.linkedinUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex min-h-[40px] items-center gap-1 text-sm font-medium text-zinc-700 transition-colors hover:text-emerald-700 dark:text-zinc-300 dark:hover:text-emerald-400 whitespace-nowrap shrink-0"
+                    className="group inline-flex min-h-[36px] items-center gap-1 text-sm font-medium text-zinc-700 transition-colors duration-150 hover:text-emerald-700 dark:text-zinc-300 dark:hover:text-emerald-400 whitespace-nowrap shrink-0"
                   >
                     <span>LinkedIn</span>
                     <ArrowUpRight
-                      className="h-4 w-4 text-zinc-400 dark:text-zinc-500"
+                      className="h-4 w-4 text-zinc-400 transition-transform duration-150 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-emerald-700 dark:text-zinc-500 dark:group-hover:text-emerald-400"
                       aria-hidden="true"
                     />
                   </a>
@@ -177,7 +186,7 @@ export function ContactSection() {
 
           {/* Right column: contact form */}
           <div className="lg:col-span-7">
-            <div className="rounded-2xl border border-zinc-200 bg-white p-6 transition-colors duration-150 dark:border-zinc-800 dark:bg-[#111413] sm:p-8">
+            <div className="rounded-2xl border border-zinc-200 bg-white p-6 transition-all duration-150 hover:border-zinc-300 hover:shadow-xs dark:border-zinc-800 dark:bg-[#111413] dark:hover:border-emerald-500/40 sm:p-8">
               {submitted ? (
                 <div className="py-6">
                   <div className="inline-flex h-10 w-10 items-center justify-center rounded-lg bg-emerald-50 text-emerald-700 dark:bg-emerald-950/70 dark:text-emerald-400">
@@ -220,7 +229,7 @@ export function ContactSection() {
                         value={form.name}
                         onChange={(e) => setForm({ ...form, name: e.target.value })}
                         placeholder="Alex Morgan"
-                        className="mt-1.5 block w-full rounded-lg border border-zinc-300 bg-white px-3.5 py-2.5 text-sm text-zinc-900 placeholder:text-zinc-400 focus:border-emerald-600 focus:outline-none focus:ring-2 focus:ring-emerald-600/20 dark:border-zinc-800 dark:bg-[#090B0A] dark:text-zinc-100 dark:placeholder:text-zinc-500 dark:focus:border-emerald-400 dark:focus:ring-emerald-400/20"
+                        className="mt-1.5 block w-full rounded-lg border border-zinc-300 bg-white px-3.5 py-2.5 text-sm text-zinc-900 transition-colors duration-150 placeholder:text-zinc-400 hover:border-zinc-400 focus:border-emerald-600 focus:outline-none focus:ring-2 focus:ring-emerald-600/20 dark:border-zinc-800 dark:bg-[#090B0A] dark:text-zinc-100 dark:placeholder:text-zinc-500 dark:hover:border-emerald-500/40 dark:focus:border-emerald-400 dark:focus:ring-emerald-400/20"
                       />
                     </div>
 
@@ -238,7 +247,7 @@ export function ContactSection() {
                         value={form.email}
                         onChange={(e) => setForm({ ...form, email: e.target.value })}
                         placeholder="alex@company.com"
-                        className="mt-1.5 block w-full rounded-lg border border-zinc-300 bg-white px-3.5 py-2.5 text-sm text-zinc-900 placeholder:text-zinc-400 focus:border-emerald-600 focus:outline-none focus:ring-2 focus:ring-emerald-600/20 dark:border-zinc-800 dark:bg-[#090B0A] dark:text-zinc-100 dark:placeholder:text-zinc-500 dark:focus:border-emerald-400 dark:focus:ring-emerald-400/20"
+                        className="mt-1.5 block w-full rounded-lg border border-zinc-300 bg-white px-3.5 py-2.5 text-sm text-zinc-900 transition-colors duration-150 placeholder:text-zinc-400 hover:border-zinc-400 focus:border-emerald-600 focus:outline-none focus:ring-2 focus:ring-emerald-600/20 dark:border-zinc-800 dark:bg-[#090B0A] dark:text-zinc-100 dark:placeholder:text-zinc-500 dark:hover:border-emerald-500/40 dark:focus:border-emerald-400 dark:focus:ring-emerald-400/20"
                       />
                     </div>
                   </div>
@@ -250,11 +259,12 @@ export function ContactSection() {
                     >
                       Topic
                     </label>
+                    {/* Customize the contact inquiry dropdown options below */}
                     <select
                       id="contact-topic"
                       value={form.topic}
                       onChange={(e) => setForm({ ...form, topic: e.target.value })}
-                      className="mt-1.5 block w-full rounded-lg border border-zinc-300 bg-white px-3.5 py-2.5 text-sm text-zinc-900 focus:border-emerald-600 focus:outline-none focus:ring-2 focus:ring-emerald-600/20 dark:border-zinc-800 dark:bg-[#090B0A] dark:text-zinc-100 dark:focus:border-emerald-400 dark:focus:ring-emerald-400/20"
+                      className="mt-1.5 block w-full rounded-lg border border-zinc-300 bg-white px-3.5 py-2.5 text-sm text-zinc-900 transition-colors duration-150 hover:border-zinc-400 focus:border-emerald-600 focus:outline-none focus:ring-2 focus:ring-emerald-600/20 dark:border-zinc-800 dark:bg-[#090B0A] dark:text-zinc-100 dark:hover:border-emerald-500/40 dark:focus:border-emerald-400 dark:focus:ring-emerald-400/20"
                     >
                       <option value="Product Engineering Inquiry">Product Engineering Inquiry</option>
                       <option value="Full-Time Staff / Senior Role">
@@ -279,7 +289,7 @@ export function ContactSection() {
                       value={form.message}
                       onChange={(e) => setForm({ ...form, message: e.target.value })}
                       placeholder="Share a brief overview of your team, timeline, or project goals..."
-                      className="mt-1.5 block w-full rounded-lg border border-zinc-300 bg-white px-3.5 py-2.5 text-sm text-zinc-900 placeholder:text-zinc-400 focus:border-emerald-600 focus:outline-none focus:ring-2 focus:ring-emerald-600/20 dark:border-zinc-800 dark:bg-[#090B0A] dark:text-zinc-100 dark:placeholder:text-zinc-500 dark:focus:border-emerald-400 dark:focus:ring-emerald-400/20"
+                      className="mt-1.5 block w-full rounded-lg border border-zinc-300 bg-white px-3.5 py-2.5 text-sm text-zinc-900 transition-colors duration-150 placeholder:text-zinc-400 hover:border-zinc-400 focus:border-emerald-600 focus:outline-none focus:ring-2 focus:ring-emerald-600/20 dark:border-zinc-800 dark:bg-[#090B0A] dark:text-zinc-100 dark:placeholder:text-zinc-500 dark:hover:border-emerald-500/40 dark:focus:border-emerald-400 dark:focus:ring-emerald-400/20"
                     />
                   </div>
 
@@ -293,7 +303,7 @@ export function ContactSection() {
                     <button
                       type="submit"
                       disabled={sending}
-                      className="inline-flex min-h-[44px] items-center gap-2 rounded-lg bg-emerald-700 px-5 py-2.5 text-sm font-semibold text-white transition-colors duration-150 hover:bg-emerald-800 disabled:opacity-60 dark:bg-emerald-500 dark:text-zinc-950 dark:hover:bg-emerald-400 whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-600 dark:focus-visible:outline-emerald-400"
+                      className="group inline-flex min-h-[44px] items-center gap-2 rounded-lg bg-emerald-700 px-5 py-2.5 text-sm font-semibold text-white transition-all duration-150 hover:bg-emerald-800 disabled:opacity-60 dark:bg-emerald-500 dark:text-zinc-950 dark:hover:bg-emerald-400 whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-600 dark:focus-visible:outline-emerald-400"
                     >
                       {sending ? (
                         <>
@@ -302,7 +312,10 @@ export function ContactSection() {
                         </>
                       ) : (
                         <>
-                          <Send className="h-4 w-4" aria-hidden="true" />
+                          <Send
+                            className="h-4 w-4 transition-transform duration-150 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                            aria-hidden="true"
+                          />
                           <span>Send Message</span>
                         </>
                       )}
