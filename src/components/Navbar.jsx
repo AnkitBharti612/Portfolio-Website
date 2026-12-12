@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Link, useLocation } from 'react-router';
-import { Menu, X } from 'lucide-react';
+import { Menu, Moon, Sun, X } from 'lucide-react';
 import { PROFILE } from '../data/portfolioData';
 import logoImg from '../assets/images/Logo.png';
 
@@ -26,9 +26,10 @@ const NAV_LINKS = [
  * - On standalone routes (`/about`, `/projects`, `/projects/:projectId`, etc.),
  *   highlights the link matching the current URL pathname.
  */
-export function Navbar({ activeSection }) {
+export function Navbar({ activeSection, theme, onToggleTheme }) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const { pathname } = useLocation();
+  const isDark = theme === 'dark';
 
   // Close the mobile navigation drawer when the user presses Escape
   useEffect(() => {
@@ -109,8 +110,25 @@ export function Navbar({ activeSection }) {
           })}
         </nav>
 
-        {/* Zone 3: Contact CTA route link & mobile menu toggle */}
-        <div className="flex items-center gap-3 shrink-0">
+        {/* Zone 3: Single-button Theme Toggle, Contact CTA & mobile menu toggle */}
+        <div className="flex items-center gap-2.5 shrink-0">
+          {onToggleTheme && (
+            <button
+              type="button"
+              onClick={onToggleTheme}
+              aria-pressed={isDark}
+              aria-label={isDark ? 'Switch to light mode' : 'Switch to dark mode'}
+              title={isDark ? 'Switch to light mode' : 'Switch to dark mode'}
+              className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-zinc-200 bg-white text-zinc-800 transition-all duration-150 hover:border-emerald-600/40 hover:bg-zinc-100 hover:text-emerald-700 dark:border-zinc-800 dark:bg-[#111413] dark:text-zinc-200 dark:hover:border-emerald-500/40 dark:hover:bg-[#171B19] dark:hover:text-emerald-400 shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-600 dark:focus-visible:outline-emerald-400"
+            >
+              {isDark ? (
+                <Sun className="h-4 w-4 text-emerald-400" aria-hidden="true" />
+              ) : (
+                <Moon className="h-4 w-4 text-emerald-700" aria-hidden="true" />
+              )}
+            </button>
+          )}
+
           <Link
             to="/contact"
             aria-current={isContactActive ? 'page' : undefined}
@@ -125,7 +143,7 @@ export function Navbar({ activeSection }) {
             aria-expanded={mobileMenuOpen}
             aria-controls="mobile-navigation-panel"
             aria-label={mobileMenuOpen ? 'Close navigation menu' : 'Open navigation menu'}
-            className="inline-flex h-11 w-11 items-center justify-center rounded-lg border border-zinc-200 bg-white text-zinc-800 transition-all duration-150 hover:border-emerald-600/40 hover:bg-zinc-100 hover:text-emerald-700 dark:border-zinc-800 dark:bg-[#111413] dark:text-zinc-200 dark:hover:border-emerald-500/40 dark:hover:bg-[#171B19] dark:hover:text-emerald-400 md:hidden focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-600 dark:focus-visible:outline-emerald-400"
+            className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-zinc-200 bg-white text-zinc-800 transition-all duration-150 hover:border-emerald-600/40 hover:bg-zinc-100 hover:text-emerald-700 dark:border-zinc-800 dark:bg-[#111413] dark:text-zinc-200 dark:hover:border-emerald-500/40 dark:hover:bg-[#171B19] dark:hover:text-emerald-400 md:hidden focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-600 dark:focus-visible:outline-emerald-400"
           >
             {mobileMenuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
           </button>

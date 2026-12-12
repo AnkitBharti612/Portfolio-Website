@@ -2,17 +2,16 @@ import { useEffect, useState } from 'react';
 import { Link } from 'react-router';
 import { ArrowDownRight, ChevronLeft, ChevronRight, Code2, Download } from 'lucide-react';
 import { HERO_METRICS, PROFILE } from '../data/portfolioData';
-import { ThemeToggle } from './ThemeToggle';
 
 /**
  * HeroSection
  * -----------
  * Top editorial introduction on the `/` Home route.
- * Includes primary CTAs ("View Projects", "Download Resume", and theme toggle),
+ * Includes availability badge, primary CTAs ("View Projects" and "Download Resume"),
  * an auto-swapping one-by-one hero image slider with hover effects and manual controls,
  * and a 4-column metrics strip.
  */
-export function HeroSection({ onNavigate, theme, onToggleTheme }) {
+export function HeroSection({ onNavigate }) {
   // Build slide list from PROFILE.heroImages (falls back to single PROFILE.heroImage)
   const slides =
     PROFILE.heroImages && PROFILE.heroImages.length > 0
@@ -56,6 +55,15 @@ export function HeroSection({ onNavigate, theme, onToggleTheme }) {
         <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-stretch lg:gap-12">
           <div className="flex flex-col justify-between lg:col-span-6">
             <div>
+              {/* Live Internship Availability Badge */}
+              <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-emerald-600/25 bg-emerald-50 px-3 py-1 text-xs font-medium text-emerald-800 dark:border-emerald-500/30 dark:bg-emerald-950/40 dark:text-emerald-300">
+                <span className="relative flex h-2 w-2" aria-hidden="true">
+                  <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-500 opacity-75" />
+                  <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-600 dark:bg-emerald-400" />
+                </span>
+                <span>Open to SDE Internships · 2027</span>
+              </div>
+
               <p className="text-sm font-medium text-zinc-600 dark:text-zinc-400">
                 <span className="text-emerald-700 dark:text-emerald-400">{PROFILE.role}</span>
                 <span aria-hidden="true" className="mx-2 text-zinc-400 dark:text-zinc-600">
@@ -100,8 +108,6 @@ export function HeroSection({ onNavigate, theme, onToggleTheme }) {
                 />
                 <span>Download Resume</span>
               </a>
-
-              <ThemeToggle theme={theme} onToggle={onToggleTheme} />
             </div>
           </div>
 
