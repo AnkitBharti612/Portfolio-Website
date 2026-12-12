@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { Link, useLocation } from 'react-router';
 import { Menu, X } from 'lucide-react';
 import { PROFILE } from '../data/portfolioData';
+import logoImg from '../assets/images/Logo.png';
 
 /**
  * Primary navigation items mapped to their React Router paths.
@@ -64,13 +65,18 @@ export function Navbar({ activeSection }) {
   return (
     <header className="sticky top-0 z-40 border-b border-zinc-200 bg-[#FAFAFA]/92 backdrop-blur-md transition-colors duration-200 dark:border-zinc-800 dark:bg-[#090B0A]/92">
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-8 px-4 sm:px-6 lg:px-8">
-        {/* Zone 1: Brand wordmark linking back to the Home route (`/`) */}
+        {/* Zone 1: Brand logo & wordmark linking back to the Home route (`/`) */}
         <Link
           to="/"
           onClick={() => setMobileMenuOpen(false)}
-          className="font-display text-lg font-bold tracking-tight text-zinc-900 dark:text-zinc-100 whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-emerald-600 dark:focus-visible:outline-emerald-400"
+          className="group inline-flex items-center gap-2.5 font-display text-lg font-bold tracking-tight text-zinc-900 dark:text-zinc-100 whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-emerald-600 dark:focus-visible:outline-emerald-400"
         >
-          {PROFILE.name}
+          <img
+            src={logoImg}
+            alt={`${PROFILE.name} logo`}
+            className="h-[35px] w-[35px] rounded-sm object-contain transition-transform duration-200 group-hover:scale-105"
+          />
+          <span>{PROFILE.name}</span>
         </Link>
 
         {/* Zone 2: Desktop route links with animated sliding emerald underline */}
