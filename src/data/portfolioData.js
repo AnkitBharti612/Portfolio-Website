@@ -8,7 +8,7 @@
  */
 
 /**
- * 1. PERSONAL PROFILE & CONTACT DETAILS
+ * 1. PERSONAL PROFILE & CONTACT DETAILS & HERO IMAGE
  */
 export const PROFILE = {
   name: 'Ankit Bharti',
@@ -23,6 +23,12 @@ export const PROFILE = {
   leetcodeUrl: 'https://leetcode.com',
   heroImage: './images/hero_studio_portrait_1796892007680.jpg',
   heroImageAlt: 'Ankit Bharti writing code and building software',
+  heroImages: [
+    {
+      src: './images/hero_studio_portrait_1796892007680.jpg',
+      alt: 'Ankit Bharti writing code and building software',
+    },
+  ],
   headline: 'Building efficient software with clean code, DSA, and web technologies.',
   subheadline:
     'Software developer specializing in Data Structures & Algorithms (C++, C, Java), full-stack web programming (React, Node.js, Python), and MySQL database systems.',
