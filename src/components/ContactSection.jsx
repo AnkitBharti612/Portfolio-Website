@@ -109,45 +109,46 @@ export function ContactSection() {
             </p>
 
             <div className="mt-8 space-y-4 border-t border-zinc-200 pt-6 dark:border-zinc-800">
-              <div className="rounded-xl border border-zinc-200/80 bg-white p-4 transition-all duration-150 hover:border-zinc-300 hover:shadow-xs dark:border-zinc-800 dark:bg-[#111413] dark:hover:border-emerald-500/40">
-                <div className="text-xs font-medium text-zinc-500 dark:text-zinc-400">
-                  Direct Email
-                </div>
-                <div className="mt-1.5 flex flex-wrap items-center justify-between gap-3">
+              <div className="flex items-center justify-between gap-3 rounded-xl border border-zinc-200/80 bg-white p-4 transition-all duration-150 hover:border-zinc-300 hover:shadow-xs dark:border-zinc-800 dark:bg-[#111413] dark:hover:border-emerald-500/40">
+                <div className="min-w-0">
+                  <div className="text-xs font-medium text-zinc-500 dark:text-zinc-400">
+                    Direct Email
+                  </div>
                   <a
                     href={`mailto:${PROFILE.email}`}
-                    className="group inline-flex items-center gap-2 text-base font-semibold text-zinc-900 transition-colors duration-150 hover:text-emerald-700 dark:text-zinc-100 dark:hover:text-emerald-400 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-600 dark:focus-visible:outline-emerald-400"
+                    className="group mt-1.5 inline-flex max-w-full items-center gap-2 text-base font-semibold text-zinc-900 transition-colors duration-150 hover:text-emerald-700 dark:text-zinc-100 dark:hover:text-emerald-400 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-600 dark:focus-visible:outline-emerald-400"
                   >
                     <Mail
-                      className="h-4 w-4 text-emerald-700 transition-transform duration-150 group-hover:scale-110 dark:text-emerald-400"
+                      className="h-4 w-4 shrink-0 text-emerald-700 transition-transform duration-150 group-hover:scale-110 dark:text-emerald-400"
                       aria-hidden="true"
                     />
-                    <span>{PROFILE.email}</span>
+                    <span className="truncate">{PROFILE.email}</span>
                   </a>
-                  <button
-                    type="button"
-                    onClick={handleCopyEmail}
-                    className="inline-flex min-h-[36px] items-center gap-1.5 rounded-lg border border-zinc-200 bg-zinc-50 px-3 py-1 text-xs font-medium text-zinc-700 transition-all duration-150 hover:border-emerald-600/40 hover:bg-white hover:text-emerald-700 dark:border-zinc-800 dark:bg-[#171B19] dark:text-zinc-300 dark:hover:border-emerald-500/50 dark:hover:text-emerald-400 whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-600 dark:focus-visible:outline-emerald-400"
-                  >
-                    {copiedEmail ? (
-                      <>
-                        <Check
-                          className="h-3.5 w-3.5 text-emerald-700 dark:text-emerald-400"
-                          aria-hidden="true"
-                        />
-                        <span>Copied</span>
-                      </>
-                    ) : (
-                      <>
-                        <Copy
-                          className="h-3.5 w-3.5 text-zinc-500 dark:text-zinc-400"
-                          aria-hidden="true"
-                        />
-                        <span>Copy</span>
-                      </>
-                    )}
-                  </button>
                 </div>
+
+                <button
+                  type="button"
+                  onClick={handleCopyEmail}
+                  className="inline-flex min-h-[36px] shrink-0 items-center gap-1.5 rounded-lg border border-zinc-200 bg-zinc-50 px-3 py-1 text-xs font-medium text-zinc-700 transition-all duration-150 hover:border-emerald-600/40 hover:bg-white hover:text-emerald-700 dark:border-zinc-800 dark:bg-[#171B19] dark:text-zinc-300 dark:hover:border-emerald-500/50 dark:hover:text-emerald-400 whitespace-nowrap focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-600 dark:focus-visible:outline-emerald-400"
+                >
+                  {copiedEmail ? (
+                    <>
+                      <Check
+                        className="h-3.5 w-3.5 text-emerald-700 dark:text-emerald-400"
+                        aria-hidden="true"
+                      />
+                      <span>Copied</span>
+                    </>
+                  ) : (
+                    <>
+                      <Copy
+                        className="h-3.5 w-3.5 text-zinc-500 dark:text-zinc-400"
+                        aria-hidden="true"
+                      />
+                      <span>Copy</span>
+                    </>
+                  )}
+                </button>
               </div>
 
               <div className="rounded-xl border border-zinc-200/80 bg-white p-4 transition-all duration-150 hover:border-zinc-300 hover:shadow-xs dark:border-zinc-800 dark:bg-[#111413] dark:hover:border-emerald-500/40">

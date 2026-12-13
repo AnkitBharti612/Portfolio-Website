@@ -17,7 +17,7 @@ export function Footer() {
       <div className="mx-auto grid max-w-6xl grid-cols-1 items-center gap-4 px-4 text-sm text-zinc-500 dark:text-zinc-400 sm:grid-cols-3 sm:px-6 lg:px-8">
         {/* Left: Copyright & Location */}
         <div className="text-center sm:text-left">
-          <span className="text-zinc-800 dark:text-zinc-200">© 2026 {PROFILE.name}</span>
+          <span className="text-zinc-800 dark:text-zinc-200">© 2027    {PROFILE.name}</span>
           <span aria-hidden="true" className="mx-2 text-zinc-300 dark:text-zinc-700">
             ·
           </span>

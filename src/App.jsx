@@ -33,8 +33,18 @@ const SECTION_ROUTES = {
 };
 
 /**
+ * Checks the user's browser/system color scheme preference.
+ */
+function getSystemTheme() {
+  if (typeof window !== 'undefined' && window.matchMedia) {
+    return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+  }
+  return 'light';
+}
+
+/**
  * Reads the persisted color theme from `localStorage` on initial load.
- * Defaults to `'dark'` if no preference is saved or storage is unavailable.
+ * Falls back to the browser/system default theme if no manual preference is saved.
  */
 function getInitialTheme() {
   try {
@@ -43,9 +53,9 @@ function getInitialTheme() {
       return stored;
     }
   } catch {
-    // Fallback to dark obsidian theme if storage is inaccessible
+    // Ignore storage read errors in restricted browsing contexts
   }
-  return 'dark';
+  return getSystemTheme();
 }
 
 /**
@@ -65,7 +75,6 @@ export default function App() {
   const navigate = useNavigate();
 
   // Synchronize the `dark` class on `<html>` (used by Tailwind v4 `@custom-variant dark`)
-  // and persist the user's choice in `localStorage`.
   useEffect(() => {
     const root = document.documentElement;
     if (theme === 'dark') {
@@ -73,16 +82,40 @@ export default function App() {
     } else {
       root.classList.remove('dark');
     }
-
-    try {
-      window.localStorage.setItem(THEME_STORAGE_KEY, theme);
-    } catch {
-      // Ignore storage write errors in restricted browsing contexts
-    }
   }, [theme]);
 
+  // Follow browser/OS theme changes automatically unless overridden by manual toggle
+  useEffect(() => {
+    if (typeof window === 'undefined' || !window.matchMedia) return undefined;
+
+    const mediaQuery = window.matchMedia('(prefers-color-scheme: dark)');
+
+    const handleSystemThemeChange = (e) => {
+      try {
+        const stored = window.localStorage.getItem(THEME_STORAGE_KEY);
+        if (!stored) {
+          setTheme(e.matches ? 'dark' : 'light');
+        }
+      } catch {
+        setTheme(e.matches ? 'dark' : 'light');
+      }
+    };
+
+    mediaQuery.addEventListener('change', handleSystemThemeChange);
+    return () => mediaQuery.removeEventListener('change', handleSystemThemeChange);
+  }, []);
+
+  // Manual toggle saves explicit preference in `localStorage`
   const handleToggleTheme = useCallback(() => {
-    setTheme((prev) => (prev === 'dark' ? 'light' : 'dark'));
+    setTheme((prev) => {
+      const next = prev === 'dark' ? 'light' : 'dark';
+      try {
+        window.localStorage.setItem(THEME_STORAGE_KEY, next);
+      } catch {
+        // Ignore storage write errors in restricted browsing contexts
+      }
+      return next;
+    });
   }, []);
 
   /**
