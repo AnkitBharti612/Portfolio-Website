@@ -89,19 +89,68 @@ export const PROJECT_CATEGORIES = [
 export const PROJECTS = [
   {
     id: 'student-management-system',
-    title: 'Student & Course Management System',
-    category: 'Java / OOP', // Apne existing filter tabs ke hisaab se 'Backend' ya 'Java' bhi rakh sakte hain
+    title: 'Student Course Registration System',
+    category: 'Java',
     year: '2026',
-    summary:
-      'Console-based academic management application built using core Java OOP principles with role-based login authentication, unique ID validation, course registration, and persistent CSV file storage.',
-    techStack: ['Java', 'OOP', 'File Handling', 'CSV Persistence', 'Collections'],
+    featured: true,
+    shortDescription:
+      'Modular 10-class Java OOP console system featuring dual Admin/Student authentication, 6-rule course enrollment validation (20-credit cap, prerequisites, seat capacity), academic summaries, and multi-file CSV/TXT persistence.',
+    fullDescription:
+      'Engineered as a 3rd-semester Object-Oriented Programming mini-project at NIT Srinagar, this console-based Java application models real-world semester course registration and academic record management. Rather than placing logic inside a monolithic main() method, the codebase enforces clean Separation of Concerns across 10 modular classes and interfaces—decoupling role-based login (Login.java), interactive CLI menu routing (App.java), domain entities (Abstract Person, Student, Course, Displayable interface), business rule validation (RegistrationSystem.java), custom exception handling (RegistrationException.java), and multi-file persistence (FileManager.java).',
+    techStack: [
+      'Java (JDK)',
+      'OOP (Abstract Class & Interface)',
+      'Collections (ArrayList & HashMap)',
+      'Custom Exception Handling',
+      'CSV & TXT File I/O',
+    ],
+    image:
+      'https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=1200&q=80',
+    imageAlt:
+      'Java console architecture and CLI preview for Student Course Registration System',
     githubUrl: 'https://github.com/AnkitBharti612/Student-Management-System',
-    liveUrl: '', // Console project hai isliye Live Demo khali rakhein (ya GitHub link hi de sakte hain)
-    image: 'https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=1200&q=80',
+    liveUrl: '#/projects/student-management-system',
     highlights: [
-      'Designed modular classes applying Encapsulation, Inheritance, and Polymorphism for students, courses, and user authentication.',
-      'Implemented persistent storage via a custom CSV FileManager with duplicate ID validation and password management.',
-      'Built clean search, enrollment, and record-display workflows for managing semester-wise student data.',
+      'Role-Based Authentication & Credential Management (Login.java): Implements a top-level gateway supporting Admin Login, Student Login, and password updates backed by persistent credentials.csv and student_passwords.txt stores.',
+      '6-Rule Registration Validation Engine (RegistrationSystem.java): Enforces student existence, course validity, duplicate enrollment checks, prerequisite completion, a 20-credit semester ceiling, and seat capacity limits using custom RegistrationException.',
+      'Polymorphic Domain Modeling (Person, Student, Course, Displayable): Uses an abstract Person base class for inheritance and a Displayable interface overridden across entities for runtime polymorphism.',
+      'Automated Multi-File Persistence (FileManager.java): Synchronizes student profiles, course catalogues, and enrollment mappings across students.csv, courses.csv, and registrations.csv on startup, manual save, and logout.',
+    ],
+    reportSections: [
+      {
+        heading: '1. Problem Statement & Objective',
+        body: 'Institutional semester registration requires strict academic rule enforcement rather than arbitrary course selection. This system automates student onboarding, course catalogue management, prerequisite verification, 20-credit semester caps, and seat capacity tracking in a zero-database Java console environment while guaranteeing data durability across JVM restarts.',
+      },
+      {
+        heading: '2. 10-Module Object-Oriented Architecture',
+        items: [
+          'Main.java & Login.java — Entry point and authentication controller managing Admin/Student sessions and password resets.',
+          'App.java — Interactive 10-option CLI router dispatching student, course, summary, and persistence commands.',
+          'Person.java (Abstract) & Student.java — Models common identity attributes via inheritance alongside Roll Number, department, semester, completed courses, and active enrollments.',
+          'Course.java & Displayable.java (Interface) — Encapsulates course code, credits, prerequisite code, and max capacity while implementing polymorphic display contracts.',
+          'RegistrationSystem.java & RegistrationException.java — Core engine backed by ArrayList and HashMap that validates all 6 enrollment rules and throws domain-specific exceptions on violations.',
+          'FileManager.java — Handles structured CSV and TXT read/write persistence across 5 storage files on startup, save, and logout.',
+        ],
+      },
+      {
+        heading: '3. 6-Point Enrollment Validation Rules',
+        items: [
+          'Student & Course Existence — Verifies both Student ID and Course Code exist in active memory maps.',
+          'Duplicate Prevention — Blocks re-enrolling a student in an already registered course.',
+          'Prerequisite Verification — Confirms required prerequisite courses appear in the student’s completed history.',
+          '20-Credit Semester Ceiling — Rejects enrollments that push total registered credits above 20.',
+          'Seat Capacity Enforcement — Prevents registration once enrolled count reaches maximum course capacity.',
+        ],
+      },
+      {
+        heading: '4. Persistent Data Stores (CSV & TXT)',
+        items: [
+          'students.csv — Stores unique Roll Numbers, names, departments, semesters, and completed prerequisites.',
+          'courses.csv — Maintains course codes, titles, credit weights, prerequisites, and seat limits.',
+          'registrations.csv — Persists active student-to-course enrollment mappings.',
+          'credentials.csv & student_passwords.txt — Stores encrypted/managed admin and student login credentials.',
+        ],
+      },
     ],
   },
   {
