@@ -88,25 +88,20 @@ export const PROJECT_CATEGORIES = [
 
 export const PROJECTS = [
   {
-    id: 'algoviz-dsa-visualizer',
-    title: 'AlgoViz — Graph & Sorting Visualizer',
-    category: 'DSA',
+    id: 'student-management-system',
+    title: 'Student & Course Management System',
+    category: 'Java / OOP', // Apne existing filter tabs ke hisaab se 'Backend' ya 'Java' bhi rakh sakte hain
     year: '2026',
-    featured: true,
-    shortDescription:
-      'Visualized Dijkstra, BFS, DFS, Merge Sort, and Quick Sort with live comparison counters and step-by-step state transitions.',
-    fullDescription:
-      'AlgoViz translates core Data Structures and Algorithms into real-time visual state transitions. Users can compare time complexities, inspect node traversal orders, and step through sorting and shortest-path algorithms.',
-    techStack: ['React', 'JavaScript', 'C++', 'Algorithms', 'Tailwind CSS'],
-    image: './images/project_telemetry_canvas_1796892006296.jpg',
-    imageAlt:
-      'Interactive algorithm visualizer displaying graph traversal and sorting bars',
-    githubUrl: 'https://github.com/AnkitBharti612/algoviz-dsa',
-    liveUrl: 'https://github.com/AnkitBharti612/algoviz-dsa',
+    summary:
+      'Console-based academic management application built using core Java OOP principles with role-based login authentication, unique ID validation, course registration, and persistent CSV file storage.',
+    techStack: ['Java', 'OOP', 'File Handling', 'CSV Persistence', 'Collections'],
+    githubUrl: 'https://github.com/AnkitBharti612/Student-Management-System',
+    liveUrl: '', // Console project hai isliye Live Demo khali rakhein (ya GitHub link hi de sakte hain)
+    image: 'https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=1200&q=80',
     highlights: [
-      'Visualized Dijkstra, BFS, and DFS shortest-path algorithms with live comparison counters.',
-      'Animated Merge Sort and Quick Sort recursion states with step-by-step execution controls.',
-      'Decoupled algorithm logic from React UI rendering for predictable, frame-accurate transitions.',
+      'Designed modular classes applying Encapsulation, Inheritance, and Polymorphism for students, courses, and user authentication.',
+      'Implemented persistent storage via a custom CSV FileManager with duplicate ID validation and password management.',
+      'Built clean search, enrollment, and record-display workflows for managing semester-wise student data.',
     ],
   },
   {
@@ -145,8 +140,8 @@ export const PROJECTS = [
     image: './images/project_audio_synthesizer_1796892007490.jpg',
     imageAlt:
       'MelodyWave React music player interface displaying active track controls and sidebar playlist',
-    githubUrl: 'https://github.com/AnkitBharti612/melodywave-player',
-    liveUrl: 'https://github.com/AnkitBharti612/melodywave-player',
+    githubUrl: 'https://github.com/AnkitBharti612/Collage-Project-Web-Development.git',
+    liveUrl: 'https://ankitbharti612.github.io/Collage-Project-Web-Development/',
     highlights: [
       'Built custom play, pause, next/previous track, and real-time seek-bar sync using React hooks.',
       'Structured modular sidebar playlist and state management for instant track switching.',
