@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" class="dark scroll-smooth">
+<html lang="en" class="scroll-smooth">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -25,13 +25,13 @@
       (function () {
         try {
           var saved = localStorage.getItem('portfolio-theme');
-          if (saved === 'light') {
-            document.documentElement.classList.remove('dark');
-          } else {
-            document.documentElement.classList.add('dark');
-          }
+          var prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+          var isDark = saved ? saved === 'dark' : prefersDark;
+          document.documentElement.classList.toggle('dark', isDark);
         } catch (e) {
-          document.documentElement.classList.add('dark');
+          var fallbackDark =
+            window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+          document.documentElement.classList.toggle('dark', Boolean(fallbackDark));
         }
       })();
     </script>
@@ -41,8 +41,8 @@
       href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
       rel="stylesheet"
     />
-    <script type="module" crossorigin src="/Portfolio-Website/assets/index-DQOd69RP.js"></script>
-    <link rel="stylesheet" crossorigin href="/Portfolio-Website/assets/index-XA0oR_VP.css">
+    <script type="module" crossorigin src="/Portfolio-Website/assets/index-DK4EZPev.js"></script>
+    <link rel="stylesheet" crossorigin href="/Portfolio-Website/assets/index-DsJ7D4w4.css">
   </head>
   <body class="bg-[#FAFAFA] text-zinc-900 antialiased selection:bg-emerald-600 selection:text-white dark:bg-[#090B0A] dark:text-zinc-100 dark:selection:bg-emerald-500 dark:selection:text-zinc-950">
     <div id="root"></div>
