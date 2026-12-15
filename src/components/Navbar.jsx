@@ -4,10 +4,6 @@ import { Menu, Moon, Sun, X } from 'lucide-react';
 import { PROFILE } from '../data/portfolioData';
 import logoImg from '../assets/images/Logo.png';
 
-/**
- * Primary navigation items mapped to their React Router paths.
- * `id` is used on `/` (HomePage) to sync with scroll-spy `activeSection`.
- */
 const NAV_LINKS = [
   { id: 'home', path: '/', label: 'Home' },
   { id: 'about', path: '/about', label: 'About' },
@@ -16,22 +12,15 @@ const NAV_LINKS = [
   { id: 'resume', path: '/resume', label: 'Resume' },
 ];
 
-/**
- * Navbar
- * ------
- * Persistent top navigation bar rendered inside `MainLayout`.
- *
- * Active-link logic:
- * - On `/`, highlights the section currently visible in the viewport (`activeSection`).
- * - On standalone routes (`/about`, `/projects`, `/projects/:projectId`, etc.),
- *   highlights the link matching the current URL pathname.
- */
-export function Navbar({ activeSection, theme, onToggleTheme }) {
+export function Navbar({ theme, onToggleTheme }) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [currentSection, setCurrentSection] = useState('home');
   const { pathname } = useLocation();
   const isDark = theme === 'dark';
 
-  // Close the mobile navigation drawer when the user presses Escape
+  const cleanPath = pathname.length > 1 ? pathname.replace(/\/+$/, '') : pathname;
+
+  // Close mobile menu on Escape
   useEffect(() => {
     const handleKeyDown = (event) => {
       if (event.key === 'Escape') {
@@ -42,31 +31,74 @@ export function Navbar({ activeSection, theme, onToggleTheme }) {
     return () => window.removeEventListener('keydown', handleKeyDown);
   }, []);
 
-  // Automatically close the mobile drawer whenever the route changes
+  // Close mobile menu on route change
   useEffect(() => {
     setMobileMenuOpen(false);
   }, [pathname]);
 
-  /**
-   * Determines whether a nav item should render its active underline/badge.
-   * Nested project URLs (`/projects/:projectId`) keep the `Projects` tab active.
-   */
+  // Reliable Scroll-Spy for HomePage ('/')
+  useEffect(() => {
+    if (cleanPath !== '/') return;
+
+    const sectionIds = ['home', 'about', 'projects', 'skills', 'resume', 'contact'];
+
+    const updateActiveSection = () => {
+      // Trigger point at 35% from top of viewport
+      const triggerLine = window.scrollY + window.innerHeight * 0.35;
+      let matched = 'home';
+
+      for (const id of sectionIds) {
+        const el = document.getElementById(id);
+        if (el) {
+          const top = el.offsetTop;
+          const bottom = top + el.offsetHeight;
+          if (triggerLine >= top && triggerLine < bottom) {
+            matched = id;
+            break;
+          }
+        }
+      }
+
+      // If scrolled to the very bottom of the page, highlight the last visible section
+      if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 20) {
+        for (let i = sectionIds.length - 1; i >= 0; i--) {
+          if (document.getElementById(sectionIds[i])) {
+            matched = sectionIds[i];
+            break;
+          }
+        }
+      }
+
+      setCurrentSection(matched);
+    };
+
+    updateActiveSection();
+    window.addEventListener('scroll', updateActiveSection, { passive: true });
+    window.addEventListener('resize', updateActiveSection, { passive: true });
+
+    return () => {
+      window.removeEventListener('scroll', updateActiveSection);
+      window.removeEventListener('resize', updateActiveSection);
+    };
+  }, [cleanPath]);
+
   const isItemActive = (item) => {
-    if (pathname === '/') {
-      return activeSection === item.id;
+    if (cleanPath === '/') {
+      return currentSection === item.id;
     }
     if (item.path === '/projects') {
-      return pathname === '/projects' || pathname.startsWith('/projects/');
+      return cleanPath === '/projects' || cleanPath.startsWith('/projects/');
     }
-    return pathname === item.path;
+    return cleanPath === item.path;
   };
 
-  const isContactActive = pathname === '/contact' || (pathname === '/' && activeSection === 'contact');
+  const isContactActive =
+    cleanPath === '/contact' || (cleanPath === '/' && currentSection === 'contact');
 
   return (
     <header className="sticky top-0 z-40 border-b border-zinc-200 bg-[#FAFAFA]/92 backdrop-blur-md transition-colors duration-200 dark:border-zinc-800 dark:bg-[#090B0A]/92">
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-8 px-4 sm:px-6 lg:px-8">
-        {/* Zone 1: Brand logo & wordmark linking back to the Home route (`/`) */}
+        {/* Brand logo & wordmark */}
         <Link
           to="/"
           onClick={() => setMobileMenuOpen(false)}
@@ -80,7 +112,7 @@ export function Navbar({ activeSection, theme, onToggleTheme }) {
           <span>{PROFILE.name}</span>
         </Link>
 
-        {/* Zone 2: Desktop route links with animated sliding emerald underline */}
+        {/* Desktop route links */}
         <nav
           aria-label="Primary navigation"
           className="hidden md:flex items-center gap-7 text-sm font-medium text-zinc-600 dark:text-zinc-400"
@@ -110,7 +142,7 @@ export function Navbar({ activeSection, theme, onToggleTheme }) {
           })}
         </nav>
 
-        {/* Zone 3: Single-button Theme Toggle, Contact CTA & mobile menu toggle */}
+        {/* Theme Toggle, Contact CTA & Mobile menu toggle */}
         <div className="flex items-center gap-2.5 shrink-0">
           {onToggleTheme && (
             <button
