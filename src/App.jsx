@@ -58,6 +58,16 @@ function getInitialTheme() {
   return getSystemTheme();
 }
 
+/**
+ * Root App Component
+ * ------------------
+ * Owns global UI state (dark/light theme and active Home scroll-spy section)
+ * and declares the client-side route table using React Router.
+ *
+ * Personal Data Note:
+ * To update your name, bio, email, links, projects, skills, or resume entries,
+ * edit `src/data/portfolioData.js` (plus `<title>` in `index.html`).
+ */
 export default function App() {
   const [activeSection, setActiveSection] = useState('home');
   const [theme, setTheme] = useState(getInitialTheme);
@@ -108,6 +118,11 @@ export default function App() {
     });
   }, []);
 
+  /**
+   * Navigates to a target section or route:
+   * - On `/` when a matching section element exists, scrolls smoothly to it.
+   * - Otherwise, transitions to the corresponding route path via `navigate()`.
+   */
   const handleNavigate = useCallback(
     (sectionId) => {
       if (location.pathname === '/') {
@@ -130,6 +145,20 @@ export default function App() {
       {/* Resets scroll position on route transitions or scrolls to #hash targets */}
       <ScrollToTop />
 
+      {/*
+        Route Table
+        -----------
+        Uses a shared Layout Route (`MainLayout`) so `Navbar` and `Footer` remain
+        persistent while the inner `<Outlet />` swaps based on the current URL:
+        - `/`                     -> Full scrollable portfolio landing page
+        - `/about`                -> Standalone About section view
+        - `/projects`             -> Standalone Projects grid & filter view
+        - `/projects/:projectId`  -> Dynamic case-study detail page per project
+        - `/skills`               -> Standalone Technical Skills view
+        - `/resume`               -> Standalone Resume & Experience view
+        - `/contact`              -> Standalone Contact form & channels view
+        - `*`                     -> 404 Not Found fallback for unknown URLs
+      */}
       <Routes>
         <Route
           element={
@@ -143,42 +172,13 @@ export default function App() {
           <Route
             index
             element={
-              <>
-                {/* New Year 2027 Celebration Section (Top of Home Page) */}
-                <section className="mb-12 mt-6 w-full px-4">
-                  <div className="mx-auto max-w-5xl">
-                    <div className="mb-3 flex items-center justify-between">
-                      <h2 className="text-lg font-semibold text-amber-500">
-                        New Year 2027 Celebration
-                      </h2>
-                      <a
-                        href="https://newyear.ankitbharti.in/"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="rounded-full bg-amber-500/15 px-4 py-1.5 text-xs font-medium text-amber-500 transition hover:bg-amber-500/25"
-                      >
-                        Open Full Screen ↗
-                      </a>
-                    </div>
-                    <div className="overflow-hidden rounded-2xl border border-amber-500/30 shadow-2xl">
-                      <iframe
-                        src="https://newyear.ankitbharti.in/"
-                        title="New Year 2027 Celebration"
-                        className="h-[600px] w-full border-0"
-                        allowFullScreen
-                      />
-                    </div>
-                  </div>
-                </section>
-
-                <HomePage
-                  onNavigate={handleNavigate}
-                  onActiveSectionChange={setActiveSection}
-                  onDownloadResume={downloadResumePdf}
-                  theme={theme}
-                  onToggleTheme={handleToggleTheme}
-                />
-              </>
+              <HomePage
+                onNavigate={handleNavigate}
+                onActiveSectionChange={setActiveSection}
+                onDownloadResume={downloadResumePdf}
+                theme={theme}
+                onToggleTheme={handleToggleTheme}
+              />
             }
           />
           <Route path="about" element={<AboutSection />} />
